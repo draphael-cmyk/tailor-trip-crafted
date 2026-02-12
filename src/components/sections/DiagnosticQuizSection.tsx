@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, ChevronLeft, Clock, Check } from 'lucide-react';
 
 interface QuizAnswer {
-  destination: string[];
+  duration: string;
   rhythm: string;
   interests: string[];
   helpType: string;
@@ -13,7 +13,7 @@ interface QuizAnswer {
 const DiagnosticQuizSection: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswer>({
-    destination: [],
+    duration: '',
     rhythm: '',
     interests: [],
     helpType: '',
@@ -22,16 +22,14 @@ const DiagnosticQuizSection: React.FC = () => {
 
   const questions = [
     {
-      id: 'destination',
-      title: 'Para onde você quer viajar?',
-      type: 'multi',
+      id: 'duration',
+      title: 'Quantos dias para a Rota Romântica?',
+      type: 'single',
       options: [
-        'Alemanha',
-        'Suíça',
-        'Áustria',
-        'Norte da Itália',
-        'Combinação (Alemanha + Suíça + Áustria)',
-        'Outros',
+        { value: '3days', label: '3 dias (destaques principais)' },
+        { value: '5days', label: '5 dias (exploração completa)' },
+        { value: '7days', label: '7 dias (rota completa + tesouros escondidos)' },
+        { value: 'undecided', label: 'Quero uma sugestão personalizada' },
       ],
     },
     {
@@ -39,24 +37,24 @@ const DiagnosticQuizSection: React.FC = () => {
       title: 'Qual é o seu perfil de ritmo?',
       type: 'single',
       options: [
-        { value: 'leve', label: 'Leve (tempo para viver cada lugar)' },
-        { value: 'moderado', label: 'Moderado (equilíbrio entre ver e respirar)' },
-        { value: 'intenso', label: 'Intenso (aproveitar ao máximo, com eficiência)' },
+        { value: 'leve', label: 'Leve (tempo para viver cada cidade)' },
+        { value: 'moderado', label: 'Moderado (equilíbrio entre explorar e respirar)' },
+        { value: 'intenso', label: 'Intenso (aproveitar ao máximo cada parada)' },
       ],
     },
     {
       id: 'interests',
-      title: 'O que mais te chama? (marque até 3)',
+      title: 'O que mais te chama na rota? (marque até 3)',
       type: 'multi-limited',
       limit: 3,
       options: [
-        'Castelos e vilas históricas',
-        'Alpes, lagos e natureza',
-        'História (incl. Segunda Guerra)',
-        'Mercados de Natal',
-        'Gastronomia e vinhos (Mosel/Rheingau etc.)',
-        'Automotivo (museus, bastidores, rotas)',
-        'Cultura urbana (Berlim, Munique, Hamburgo…)',
+        'Castelos (Neuschwanstein, Hohenschwangau, Harburg)',
+        'Cidades medievais (Rothenburg, Dinkelsbühl)',
+        'Vinhos e gastronomia (Würzburg, Francônia)',
+        'Mercados de Natal (Rothenburg, Nördlingen)',
+        'Alpes, lagos e natureza (Füssen, Schwangau)',
+        'História e patrimônio UNESCO',
+        'Igrejas e arte barroca/rococó (Wieskirche)',
       ],
     },
     {
@@ -65,14 +63,14 @@ const DiagnosticQuizSection: React.FC = () => {
       type: 'single',
       options: [
         { value: 'complete', label: 'Viagem completa (cuidamos de tudo)' },
-        { value: 'itinerary', label: 'Roteiro personalizado' },
+        { value: 'itinerary', label: 'Roteiro personalizado da rota' },
         { value: 'guides', label: 'Guias locais em português' },
-        { value: 'transport', label: 'Apenas transporte / transfers' },
+        { value: 'transport', label: 'Apenas transporte / motorista' },
       ],
     },
     {
       id: 'timing',
-      title: 'Quando você pretende viajar?',
+      title: 'Quando você pretende fazer a Rota Romântica?',
       type: 'single',
       options: [
         { value: '3months', label: 'Próximos 3 meses' },
@@ -133,14 +131,13 @@ const DiagnosticQuizSection: React.FC = () => {
               Leva menos de 1 minuto
             </div>
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-4">
-              Faça seu diagnóstico em 60 segundos
+              Monte sua Rota Romântica em 60 segundos
             </h2>
             <p className="text-lg text-primary-foreground/80">
-              Responda rápido. No final, você já nos entrega o essencial para montar uma proposta coerente.
+              Responda rápido. No final, já temos o essencial para criar sua proposta personalizada.
             </p>
           </motion.div>
 
-          {/* Quiz Card */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -148,7 +145,6 @@ const DiagnosticQuizSection: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="bg-background rounded-2xl p-6 md:p-8 shadow-elevated"
           >
-            {/* Progress Bar */}
             <div className="mb-8">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm text-muted-foreground">
@@ -166,7 +162,6 @@ const DiagnosticQuizSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Question */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentStep}
@@ -218,7 +213,6 @@ const DiagnosticQuizSection: React.FC = () => {
               </motion.div>
             </AnimatePresence>
 
-            {/* Navigation */}
             <div className="flex justify-between items-center mt-8 pt-6 border-t border-border">
               <button
                 onClick={() => setCurrentStep((s) => s - 1)}

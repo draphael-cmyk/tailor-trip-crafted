@@ -5,40 +5,40 @@ import { Star, Quote } from 'lucide-react';
 const TestimonialsSection: React.FC = () => {
   const testimonials = [
     {
-      text: 'A viagem foi impecável do início ao fim. Cada detalhe pensado com carinho e profissionalismo. Voltamos encantados com a Alemanha!',
+      text: 'A Rota Romântica foi a viagem da nossa vida. Cada cidadezinha mais encantadora que a outra, e o roteiro respeitou perfeitamente nosso ritmo. Rothenburg de noite, praticamente sozinhos, foi mágico!',
       author: 'Maria e João',
       location: 'São Paulo, Brasil',
-      route: 'Rota Romântica + Munique',
+      route: 'Rota Romântica completa',
     },
     {
-      text: 'Nunca imaginei que viajar com crianças poderia ser tão tranquilo. O roteiro respeitou nosso ritmo e os pequenos adoraram cada parada.',
+      text: 'Viajamos com duas crianças pequenas e tudo fluiu perfeitamente. O Castelo de Harburg com seus contos de fadas e Neuschwanstein foram inesquecíveis. A logística impecável fez toda a diferença.',
       author: 'Família Oliveira',
       location: 'Porto Alegre, Brasil',
-      route: 'Baviera em família',
+      route: 'Rota Romântica em família',
     },
     {
-      text: 'O suporte durante toda a viagem fez toda a diferença. Quando tivemos um imprevisto, a equipe resolveu tudo rapidamente. Nota 10!',
+      text: 'Os guias em português tornaram cada parada uma aula de história viva. Em Dinkelsbühl, aprendemos sobre a lenda da criança que salvou a cidade. Nunca teríamos descoberto isso sozinhos.',
       author: 'Roberto Silva',
       location: 'Lisboa, Portugal',
-      route: 'Alemanha + Áustria',
+      route: 'Rota com guias privativos',
     },
     {
-      text: 'A curadoria de experiências foi excepcional. Descobrimos lugares que nunca encontraríamos sozinhos. Valeu cada centavo investido.',
+      text: 'Fizemos a rota no período dos mercados de Natal. Rothenburg coberta de neve, com Glühwein e Lebkuchen... parecia um conto de fadas. A curadoria de hotéis de charme foi excepcional.',
       author: 'Ana Carolina',
       location: 'Rio de Janeiro, Brasil',
-      route: 'Mercados de Natal',
+      route: 'Rota Romântica no Natal',
     },
     {
-      text: 'Como entusiasta de carros, o roteiro automotivo foi um sonho realizado. Porsche, Mercedes, Nürburgring... tudo organizado perfeitamente.',
+      text: 'Como amante de vinhos, a parada em Würzburg com degustação nos vinhedos da Francônia foi o ponto alto. E a Residência barroca é de tirar o fôlego. Valeu cada centavo!',
       author: 'Pedro Mendes',
       location: 'Belo Horizonte, Brasil',
-      route: 'Rota Automotiva',
+      route: 'Rota com foco em vinhos',
     },
     {
-      text: 'A atenção aos detalhes é impressionante. Desde os hotéis escolhidos até os restaurantes indicados, tudo com muito carinho e qualidade.',
+      text: 'Nördlingen dentro da cratera de um meteoro, Augsburg com 2.000 anos de história... lugares que nunca teríamos incluído por conta própria. A equipe conhece joias que nenhum guia turístico menciona.',
       author: 'Carla e Felipe',
       location: 'Curitiba, Brasil',
-      route: 'Suíça + Alemanha',
+      route: 'Rota Romântica + tesouros',
     },
   ];
 
@@ -52,7 +52,7 @@ const TestimonialsSection: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            Quem viaja com a gente viaja mais leve
+            Quem viaja a Rota Romântica com a gente
           </h2>
           <div className="flex items-center justify-center gap-1 mb-4">
             {[...Array(5)].map((_, i) => (
@@ -61,7 +61,6 @@ const TestimonialsSection: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((testimonial, index) => (
             <motion.div

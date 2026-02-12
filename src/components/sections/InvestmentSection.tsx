@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { DollarSign, Zap, Shield, ChevronRight } from 'lucide-react';
+import { DollarSign, ChevronRight } from 'lucide-react';
 
 const InvestmentSection: React.FC = () => {
   const [selectedBudget, setSelectedBudget] = useState<string | null>(null);
@@ -9,13 +9,13 @@ const InvestmentSection: React.FC = () => {
     { id: 'optimize', label: 'Prefiro otimizar custo total' },
     { id: 'balanced', label: 'Conforto equilibrado' },
     { id: 'premium', label: 'Conforto alto com experiências especiais' },
-    { id: 'undecided', label: 'Quero uma proposta e decido depois (sem informar valores)' },
+    { id: 'undecided', label: 'Quero uma proposta e decido depois' },
   ];
 
   const steps = [
-    { number: '1', text: 'Você nos diz sua estimativa de investimento (seu budget confortável).' },
-    { number: '2', text: 'Nós desenhamos a melhor versão da Alemanha, Suíça ou Áustria que cabe dentro desse valor.' },
-    { number: '3', text: 'Nós dizemos onde vale gastar (ex.: uma noite em um castelo que faz sentido) e onde vale simplificar (ex.: hotel funcional perto da estação para uma noite rápida).' },
+    { number: '1', text: 'Você nos diz sua estimativa de investimento (seu budget confortável) e quantos dias quer na Rota Romântica.' },
+    { number: '2', text: 'Nós desenhamos a melhor versão da rota que cabe dentro desse valor — com as paradas certas para o seu perfil.' },
+    { number: '3', text: 'Nós dizemos onde vale investir (ex.: uma noite em um castelo-hotel em Rothenburg) e onde simplificar (ex.: hotel funcional perto da estação em Augsburg).' },
   ];
 
   return (
@@ -48,11 +48,10 @@ const InvestmentSection: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="text-lg text-muted-foreground"
             >
-              Esta é a maior dúvida: "Uma viagem personalizada custa uma fortuna?"
+              "Uma viagem personalizada pela Rota Romântica custa uma fortuna?"
             </motion.p>
           </div>
 
-          {/* Answer Highlight */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -65,7 +64,6 @@ const InvestmentSection: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* Explanation */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -73,11 +71,10 @@ const InvestmentSection: React.FC = () => {
             transition={{ delay: 0.4 }}
             className="text-center text-lg text-muted-foreground mb-12 max-w-3xl mx-auto"
           >
-            Em um pacote padrão, você paga por "gorduras" que não consome. 
+            Em um pacote padrão, você paga por paradas que não te interessam e hotéis genéricos. 
             No nosso modelo, fazemos <strong className="text-foreground">engenharia reversa</strong>:
           </motion.p>
 
-          {/* Steps */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {steps.map((step, index) => (
               <motion.div
@@ -98,7 +95,6 @@ const InvestmentSection: React.FC = () => {
             ))}
           </div>
 
-          {/* Closing Statement */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -108,11 +104,10 @@ const InvestmentSection: React.FC = () => {
           >
             <p className="text-lg text-muted-foreground">
               Não cobramos por "luxo" desnecessário. Cobramos pela{' '}
-              <strong className="text-foreground">inteligência de fazer seu dinheiro render experiências melhores.</strong>
+              <strong className="text-foreground">inteligência de fazer seu dinheiro render experiências melhores na rota.</strong>
             </p>
           </motion.div>
 
-          {/* Budget Selector */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

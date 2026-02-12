@@ -12,9 +12,9 @@ const ReframeSection: React.FC = () => {
             viewport={{ once: true }}
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-6"
           >
-            Personalizado não é{' '}
-            <span className="text-gold-600">"luxo"</span>.{' '}
-            <span className="italic">É estratégia.</span>
+            A Rota Romântica não é{' '}
+            <span className="text-gold-600">"mais uma rota turística"</span>.{' '}
+            <span className="italic">É uma jornada pessoal.</span>
           </motion.h2>
           
           <motion.p
@@ -24,9 +24,10 @@ const ReframeSection: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8"
           >
-            Ao contrário das agências tradicionais que tentam encaixar você em um 
-            "pacote de prateleira" (com hotéis que você não escolheu e passeios que 
-            não te interessam), nós operamos como <strong className="text-foreground">alfaiates</strong>.
+            Com mais de 50 cidades ao longo de 400 km, a maioria dos turistas segue o 
+            mesmo roteiro genérico. Nós operamos como <strong className="text-foreground">alfaiates</strong> — 
+            selecionamos as paradas certas para o seu perfil, revelamos tesouros escondidos e 
+            garantimos que cada dia seja memorável.
           </motion.p>
           
           <motion.div
@@ -37,8 +38,8 @@ const ReframeSection: React.FC = () => {
             className="inline-block px-8 py-6 bg-primary/5 border border-primary/10 rounded-2xl"
           >
             <p className="text-xl md:text-2xl font-serif text-primary">
-              Desenhamos a viagem a partir de você.{' '}
-              <span className="block mt-2">Do seu ritmo. E, crucialmente, do seu orçamento.</span>
+              De 3 a 7 dias, de abril a dezembro.{' '}
+              <span className="block mt-2">Sua Rota Romântica, do seu jeito.</span>
             </p>
           </motion.div>
         </div>

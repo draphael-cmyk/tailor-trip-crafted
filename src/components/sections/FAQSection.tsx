@@ -10,44 +10,44 @@ import {
 const FAQSection: React.FC = () => {
   const faqs = [
     {
-      question: 'O que está incluído em uma viagem privativa personalizada?',
-      answer: 'Podemos organizar 100% da sua viagem ou apenas partes. O escopo pode incluir roteiro, curadoria de hospedagens, logística, guias, transfers e experiências — tudo sob medida.',
+      question: 'Quantos dias preciso para a Rota Romântica?',
+      answer: 'Recomendamos de 3 a 7 dias, dependendo do seu ritmo e interesses. Em 3 dias você cobre os destaques (Rothenburg, Neuschwanstein, Würzburg). Em 7 dias, exploramos tesouros escondidos como Dinkelsbühl, Nördlingen e a Wieskirche.',
     },
     {
-      question: 'Preciso contratar tudo?',
-      answer: 'Não. Você escolhe: viagem completa, roteiro, guias em português, transporte ou combinações.',
+      question: 'Qual a melhor época para fazer a rota?',
+      answer: 'De abril a dezembro. Cada estação tem seu charme: primavera com flores, verão com dias longos, outono com cores espetaculares e inverno com mercados de Natal mágicos em Rothenburg e Nördlingen.',
     },
     {
-      question: 'Como começam os primeiros passos?',
-      answer: 'Com o diagnóstico (questionário + conversa). A partir disso, desenhamos a primeira proposta coerente com seu perfil e orçamento.',
+      question: 'Carro, trem ou motorista privativo?',
+      answer: 'Depende do seu perfil. A rota é ideal de carro (flexibilidade total) ou com motorista-guia em português (conforto máximo). Algumas cidades também são conectadas por trem. Nós recomendamos a melhor opção para você.',
+    },
+    {
+      question: 'O que está incluído em uma viagem personalizada pela rota?',
+      answer: 'Podemos organizar tudo ou apenas partes: roteiro dia a dia, hotéis de charme, guias em português, transporte, reservas em restaurantes e experiências exclusivas — tudo sob medida.',
     },
     {
       question: 'Em quanto tempo recebo a proposta?',
-      answer: 'Em até 7 dias você recebe um roteiro base com detalhes ajustados.',
+      answer: 'Em até 7 dias você recebe um roteiro base com paradas, hospedagens e experiências ajustados ao seu perfil e orçamento.',
     },
     {
       question: 'Vocês oferecem suporte durante a viagem?',
-      answer: 'Sim, conforme o serviço contratado, você tem suporte em português para ajustes e imprevistos.',
+      answer: 'Sim, conforme o serviço contratado. Você pode ter um guia-motorista em português durante toda a rota, ou suporte remoto para ajustes e imprevistos.',
     },
     {
-      question: 'Posso combinar Alemanha, Suíça e Áustria (e até norte da Itália)?',
-      answer: 'Sim. Criamos um roteiro integrado, com deslocamentos realistas e logística bem encaixada.',
+      question: 'Dá para combinar a Rota Romântica com outros destinos?',
+      answer: 'Sim! A rota combina perfeitamente com Munique, os Alpes bávaros, Lago de Constança, Suíça ou Áustria. Criamos um roteiro integrado com logística bem encaixada.',
     },
     {
-      question: 'Dá para viajar com crianças com conforto?',
-      answer: 'Sim. Ajustamos ritmo, pausas e experiências que funcionam para a família (de verdade).',
-    },
-    {
-      question: 'Vocês ajudam com carro/aluguel e orientação para dirigir?',
-      answer: 'Sim. Sugerimos o melhor modelo (trem/carro/transfer) e orientamos rotas, regras e estacionamentos.',
+      question: 'É possível viajar com crianças?',
+      answer: 'Sim. Ajustamos o ritmo, incluímos paradas estratégicas e experiências que funcionam para a família — como o Castelo de Harburg com seus contos de fadas, os lagos alpinos e pausas em parques.',
     },
     {
       question: '"Personalizado" é sempre mais caro?',
-      answer: 'Não. Personalizado é otimização: você corta desperdícios e investe no que realmente importa para você.',
+      answer: 'Não. Personalizado é otimização: você investe no que realmente importa e corta o que não faz sentido. Um pacote genérico pode custar mais ao incluir paradas e hotéis que não te interessam.',
     },
     {
       question: 'Como eu começo agora?',
-      answer: 'Faça o diagnóstico em 60s ou envie seu pedido no formulário. A gente te responde com os próximos passos.',
+      answer: 'Faça o diagnóstico em 60 segundos ou envie seu pedido no formulário. A gente te responde com uma proposta personalizada para a sua Rota Romântica.',
     },
   ];
 
@@ -61,7 +61,7 @@ const FAQSection: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            Perguntas frequentes
+            Perguntas frequentes sobre a Rota Romântica
           </h2>
         </motion.div>
 

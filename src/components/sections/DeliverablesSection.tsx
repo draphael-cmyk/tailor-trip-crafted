@@ -1,15 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, Map, Home, Sparkles, Route, Wallet, Headphones } from 'lucide-react';
+import { Map, Home, Sparkles, Route, Wallet, Headphones, Castle } from 'lucide-react';
 
 const DeliverablesSection: React.FC = () => {
   const deliverables = [
-    { icon: Map, text: 'Roteiro detalhado dia a dia + mapas digitais' },
-    { icon: Sparkles, text: 'Curadoria humana + local (lugares, histórias e temporadas certas)' },
-    { icon: Home, text: 'Hospedagens com propósito (de boutique a castelos/spas quando fizer sentido)' },
-    { icon: Sparkles, text: 'Experiências que marcam (história, natureza, gastronomia, Natal, automotivo, etc.)' },
-    { icon: Route, text: 'Logística precisa (trens, carro, motoristas, melhores dias de visita, reservas críticas)' },
-    { icon: Wallet, text: 'Custo-benefício real (priorizamos valor e evitamos armadilhas que encarecem sem necessidade)' },
+    { icon: Map, text: 'Roteiro detalhado dia a dia pela Rota Romântica + mapas digitais' },
+    { icon: Sparkles, text: 'Curadoria local de cada cidade (tesouros escondidos, melhores horários, segredos da rota)' },
+    { icon: Home, text: 'Hospedagens de charme em cada parada (de boutiques medievais a castelos-hotel)' },
+    { icon: Castle, text: 'Experiências que marcam (castelos, vinhos, história, mercados de Natal, arte barroca)' },
+    { icon: Route, text: 'Logística precisa (carro, trem ou motorista privativo, estacionamentos, reservas)' },
+    { icon: Wallet, text: 'Custo-benefício real (priorizamos valor e evitamos armadilhas turísticas)' },
     { icon: Headphones, text: 'Suporte em português antes e durante a viagem (conforme o serviço)' },
   ];
 
