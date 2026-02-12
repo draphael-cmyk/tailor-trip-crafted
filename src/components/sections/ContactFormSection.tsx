@@ -11,10 +11,9 @@ const formSchema = z.object({
   sobrenome: z.string().max(100).optional(),
   email: z.string().email('E-mail inválido').max(255),
   telefone: z.string().min(10, 'Telefone é obrigatório').max(20),
-  destino: z.string().min(1, 'Selecione um destino'),
+  duracao: z.string().optional(),
   tipoAjuda: z.string().min(1, 'Selecione o tipo de ajuda'),
   periodoViagem: z.string().optional(),
-  duracao: z.string().optional(),
   ritmo: z.string().optional(),
   interesses: z.array(z.string()).optional(),
   budget: z.string().optional(),
@@ -54,43 +53,35 @@ const ContactFormSection: React.FC = () => {
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
     console.log('Form submitted:', data);
     setIsSubmitting(false);
     setIsSubmitted(true);
     toast({
       title: 'Formulário enviado!',
-      description: 'Entraremos em contato em breve com sua proposta.',
+      description: 'Entraremos em contato em breve com sua proposta para a Rota Romântica.',
     });
   };
 
-  const destinoOptions = [
-    'Alemanha',
-    'Suíça',
-    'Áustria',
-    'Norte da Itália',
-    'Outros',
-    'Combinação',
+  const tipoAjudaOptions = [
+    'Viagem completa pela Rota Romântica',
+    'Guias locais em português',
+    'Apenas transporte / motorista',
+    'Roteiro personalizado da rota',
   ];
 
-  const tipoAjudaOptions = [
-    'Viagem completa',
-    'Guias locais em português',
-    'Apenas transporte',
-    'Roteiro personalizado',
-  ];
+  const duracaoOptions = ['3 dias', '5 dias', '7 dias', 'Outro'];
 
   const ritmoOptions = ['Leve', 'Moderado', 'Intenso'];
 
   const interesseOptions = [
-    'Castelos e vilas históricas',
-    'Alpes e natureza',
-    'História (incl. Segunda Guerra)',
+    'Castelos (Neuschwanstein, Hohenschwangau)',
+    'Cidades medievais (Rothenburg, Dinkelsbühl)',
+    'Vinhos e gastronomia (Würzburg)',
     'Mercados de Natal',
-    'Gastronomia e vinhos',
-    'Automotivo',
-    'Cultura urbana',
+    'Alpes e lagos (Füssen, Schwangau)',
+    'História e patrimônio UNESCO',
+    'Arte barroca e rococó',
   ];
 
   const budgetOptions = [
@@ -99,6 +90,8 @@ const ContactFormSection: React.FC = () => {
     'Conforto alto com experiências especiais',
     'Quero uma proposta e decido depois',
   ];
+
+  const inputClasses = "w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors";
 
   if (isSubmitted) {
     return (
@@ -117,7 +110,7 @@ const ContactFormSection: React.FC = () => {
             </h2>
             <p className="text-lg text-muted-foreground">
               Recebemos suas informações e entraremos em contato em breve 
-              para agendar sua consultoria e começar a desenhar sua viagem sob medida.
+              para começar a desenhar sua Rota Romântica sob medida.
             </p>
           </motion.div>
         </div>
@@ -135,10 +128,10 @@ const ContactFormSection: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            Receba sua proposta sob medida
+            Receba sua proposta para a Rota Romântica
           </h2>
           <p className="text-lg text-muted-foreground">
-            Leva menos de 1 minuto. Quanto mais detalhes você compartilhar, mais precisa fica a sua proposta.
+            Leva menos de 1 minuto. Quanto mais detalhes, mais precisa fica a sua proposta.
           </p>
         </motion.div>
 
@@ -151,88 +144,43 @@ const ContactFormSection: React.FC = () => {
         >
           <form onSubmit={handleSubmit(onSubmit)} className="bg-background rounded-2xl p-6 md:p-8 shadow-card border border-border">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              {/* Nome */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Nome*
-                </label>
-                <input
-                  {...register('nome')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="Seu nome"
-                />
+                <label className="block text-sm font-medium text-foreground mb-1.5">Nome*</label>
+                <input {...register('nome')} className={inputClasses} placeholder="Seu nome" />
                 {errors.nome && <p className="text-sm text-destructive mt-1">{errors.nome.message}</p>}
               </div>
-
-              {/* Sobrenome */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Sobrenome
-                </label>
-                <input
-                  {...register('sobrenome')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="Seu sobrenome"
-                />
+                <label className="block text-sm font-medium text-foreground mb-1.5">Sobrenome</label>
+                <input {...register('sobrenome')} className={inputClasses} placeholder="Seu sobrenome" />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  E-mail*
-                </label>
-                <input
-                  {...register('email')}
-                  type="email"
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="seu@email.com"
-                />
+                <label className="block text-sm font-medium text-foreground mb-1.5">E-mail*</label>
+                <input {...register('email')} type="email" className={inputClasses} placeholder="seu@email.com" />
                 {errors.email && <p className="text-sm text-destructive mt-1">{errors.email.message}</p>}
               </div>
-
-              {/* Telefone */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Telefone/WhatsApp com DDD*
-                </label>
-                <input
-                  {...register('telefone')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="+55 11 99999-9999"
-                />
+                <label className="block text-sm font-medium text-foreground mb-1.5">Telefone/WhatsApp com DDD*</label>
+                <input {...register('telefone')} className={inputClasses} placeholder="+55 11 99999-9999" />
                 {errors.telefone && <p className="text-sm text-destructive mt-1">{errors.telefone.message}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              {/* Destino */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Para onde quer viajar?*
-                </label>
-                <select
-                  {...register('destino')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                >
+                <label className="block text-sm font-medium text-foreground mb-1.5">Duração da Rota Romântica</label>
+                <select {...register('duracao')} className={inputClasses}>
                   <option value="">Selecione...</option>
-                  {destinoOptions.map((opt) => (
+                  {duracaoOptions.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
                   ))}
                 </select>
-                {errors.destino && <p className="text-sm text-destructive mt-1">{errors.destino.message}</p>}
               </div>
-
-              {/* Tipo de Ajuda */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Gostaria da nossa ajuda?*
-                </label>
-                <select
-                  {...register('tipoAjuda')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                >
+                <label className="block text-sm font-medium text-foreground mb-1.5">Gostaria da nossa ajuda?*</label>
+                <select {...register('tipoAjuda')} className={inputClasses}>
                   <option value="">Selecione...</option>
                   {tipoAjudaOptions.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -242,40 +190,14 @@ const ContactFormSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-              {/* Período */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Período da viagem (mês/ano)
-                </label>
-                <input
-                  {...register('periodoViagem')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="Ex: Junho/2025"
-                />
+                <label className="block text-sm font-medium text-foreground mb-1.5">Período da viagem (mês/ano)</label>
+                <input {...register('periodoViagem')} className={inputClasses} placeholder="Ex: Junho/2026" />
               </div>
-
-              {/* Duração */}
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Duração (nº de dias)
-                </label>
-                <input
-                  {...register('duracao')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                  placeholder="Ex: 14 dias"
-                />
-              </div>
-
-              {/* Ritmo */}
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Ritmo
-                </label>
-                <select
-                  {...register('ritmo')}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-                >
+                <label className="block text-sm font-medium text-foreground mb-1.5">Ritmo</label>
+                <select {...register('ritmo')} className={inputClasses}>
                   <option value="">Selecione...</option>
                   {ritmoOptions.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -287,7 +209,7 @@ const ContactFormSection: React.FC = () => {
             {/* Interesses */}
             <div className="mb-4">
               <label className="block text-sm font-medium text-foreground mb-2">
-                Interesses (selecione quantos quiser)
+                Interesses na Rota Romântica (selecione quantos quiser)
               </label>
               <div className="flex flex-wrap gap-2">
                 {interesseOptions.map((interesse) => (
@@ -309,13 +231,8 @@ const ContactFormSection: React.FC = () => {
 
             {/* Budget */}
             <div className="mb-4">
-              <label className="block text-sm font-medium text-foreground mb-1.5">
-                Budget confortável (opcional)
-              </label>
-              <select
-                {...register('budget')}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-              >
+              <label className="block text-sm font-medium text-foreground mb-1.5">Budget confortável (opcional)</label>
+              <select {...register('budget')} className={inputClasses}>
                 <option value="">Selecione...</option>
                 {budgetOptions.map((opt) => (
                   <option key={opt} value={opt}>{opt}</option>
@@ -326,12 +243,12 @@ const ContactFormSection: React.FC = () => {
             {/* Mensagem */}
             <div className="mb-6">
               <label className="block text-sm font-medium text-foreground mb-1.5">
-                O que você está buscando para a sua viagem?*
+                O que você está buscando para a sua Rota Romântica?*
               </label>
               <textarea
                 {...register('mensagem')}
                 rows={4}
-                className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
+                className={`${inputClasses} resize-none`}
                 placeholder="Conte sobre seus sonhos para esta viagem, interesses especiais, grupo que viaja com você..."
               />
               {errors.mensagem && <p className="text-sm text-destructive mt-1">{errors.mensagem.message}</p>}

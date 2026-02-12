@@ -1,43 +1,63 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import castleImage from '@/assets/castle-bavaria.jpg';
-import christmasImage from '@/assets/christmas-market.jpg';
-import vineyardImage from '@/assets/vineyard-mosel.jpg';
-import memorialImage from '@/assets/memorial-berlin.jpg';
-import alpsImage from '@/assets/alps-lake.jpg';
-import automotiveImage from '@/assets/automotive-museum.jpg';
+import rothenburqImage from '@/assets/rota-rothenburg-car.jpg';
+import wurzburgImage from '@/assets/rota-wurzburg.jpg';
+import dinkelsbuhlImage from '@/assets/rota-dinkelsbuhl.jpg';
+import nordlingenImage from '@/assets/rota-nordlingen.jpg';
+import augsburgImage from '@/assets/rota-augsburg.jpg';
+import schwangauImage from '@/assets/rota-schwangau.jpg';
+import landsbergImage from '@/assets/rota-landsberg.jpg';
+import wallsImage from '@/assets/rota-walls.jpg';
 
 const ExperiencesSection: React.FC = () => {
   const experiences = [
     {
-      image: castleImage,
-      title: 'Castelos da Baviera e rotas cênicas',
-      category: 'Cultura & História',
+      image: rothenburqImage,
+      title: 'Rothenburg ob der Tauber',
+      subtitle: 'A joia medieval da rota com muralhas intactas e o icônico Plönlein',
+      category: 'Cidade Medieval',
     },
     {
-      image: christmasImage,
-      title: 'Mercados de Natal (cidades e datas certas)',
-      category: 'Festivo',
+      image: wurzburgImage,
+      title: 'Würzburg',
+      subtitle: 'Residência barroca UNESCO, vinhedos e a Ponte Velha sobre o Main',
+      category: 'Barroco & Vinhos',
     },
     {
-      image: vineyardImage,
-      title: 'Vales do Reno e Mosel (vinhos + paisagens)',
-      category: 'Gastronomia',
+      image: dinkelsbuhlImage,
+      title: 'Dinkelsbühl',
+      subtitle: 'A cidade salva pelas crianças — casas enxaimel e muralhas medievais',
+      category: 'História Viva',
     },
     {
-      image: memorialImage,
-      title: 'Memória da Segunda Guerra (roteiro com contexto)',
-      category: 'História',
+      image: nordlingenImage,
+      title: 'Nördlingen',
+      subtitle: 'Construída na cratera de um meteoro, com muralha completamente preservada',
+      category: 'Geologia & História',
     },
     {
-      image: alpsImage,
-      title: 'Alpes (lagos, teleféricos, spas, vilas)',
-      category: 'Natureza',
+      image: augsburgImage,
+      title: 'Augsburg',
+      subtitle: 'A cidade romana de 2.000 anos com a Fuggerei e arquitetura renascentista',
+      category: 'Patrimônio Romano',
     },
     {
-      image: automotiveImage,
-      title: 'Automotivo (Porsche/Mercedes e experiências)',
-      category: 'Especializado',
+      image: schwangauImage,
+      title: 'Schwangau & Füssen',
+      subtitle: 'Neuschwanstein, Hohenschwangau, lagos alpinos e o final de conto de fadas',
+      category: 'Castelos & Alpes',
+    },
+    {
+      image: landsbergImage,
+      title: 'Landsberg am Lech',
+      subtitle: 'Centro histórico às margens do rio Lech com torre panorâmica Schmalzturm',
+      category: 'Vila Encantadora',
+    },
+    {
+      image: wallsImage,
+      title: 'Muralhas & Tesouros Escondidos',
+      subtitle: 'Wieskirche UNESCO, Castelo de Harburg, Bad Mergentheim e joias secretas',
+      category: 'Fora do Roteiro',
     },
   ];
 
@@ -51,37 +71,40 @@ const ExperiencesSection: React.FC = () => {
           className="text-center mb-12"
         >
           <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            Ideias para você se enxergar na viagem
+            As paradas da Rota Romântica
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Inspirações que costumam funcionar muito bem — e que nós adaptamos ao seu perfil, 
-            ao seu tempo e ao seu investimento.
+            De Würzburg a Füssen, cada cidade tem sua personalidade. 
+            Nós selecionamos as melhores para o seu perfil.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer"
+              transition={{ delay: index * 0.08 }}
+              className="group relative aspect-[3/4] rounded-2xl overflow-hidden cursor-pointer"
             >
               <img
                 src={exp.image}
                 alt={exp.title}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/30 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
                 <span className="inline-block px-3 py-1 bg-gold-500/90 text-foreground text-xs font-medium rounded-full mb-3">
                   {exp.category}
                 </span>
-                <h3 className="font-serif text-xl text-cream-100 group-hover:text-gold-300 transition-colors">
+                <h3 className="font-serif text-lg text-cream-100 group-hover:text-gold-300 transition-colors mb-1">
                   {exp.title}
                 </h3>
+                <p className="text-xs text-cream-200/70 leading-relaxed">
+                  {exp.subtitle}
+                </p>
               </div>
             </motion.div>
           ))}

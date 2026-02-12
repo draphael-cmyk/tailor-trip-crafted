@@ -7,17 +7,17 @@ const ItineraryCardsSection: React.FC = () => {
     {
       icon: Clock,
       title: 'Você define o Ritmo',
-      description: 'Odeia acordar cedo? O roteiro começa às 10h. Ama fotografia? O motorista para em cada mirante. Viaja com crianças? Incluímos parques e pausas estratégicas que salvam o dia.',
+      description: 'Quer passar mais tempo em Rothenburg e menos em Augsburg? O roteiro se adapta. Ama fotografia? Paramos em cada mirante e muralha medieval. Viaja com crianças? Incluímos pausas, parques e o Castelo de Harburg com seus contos de fadas.',
     },
     {
       icon: Target,
       title: 'Você define o Foco',
-      description: 'Se você ama a Segunda Guerra Mundial e odeia museus de arte, por que pagar por ambos? Nós filtramos o essencial para o seu gosto intelectual.',
+      description: 'Apaixonado por castelos? Priorizamos Neuschwanstein, Hohenschwangau e Harburg. Prefere gastronomia e vinhos? Exploramos Würzburg e suas vinícolas. Cada viajante é único — e a rota deve refletir isso.',
     },
     {
       icon: Compass,
       title: 'Logística Invisível',
-      description: 'Não vendemos apenas hotéis e trens. Vendemos a conexão perfeita entre eles. Você não fica perdido em estação sem saber plataforma, tempo de troca ou "como faz agora".',
+      description: 'Carro, trem ou motorista privativo? Nós cuidamos de tudo. Você não precisa se preocupar com estacionamento em cidades medievais, horários de trem entre Dinkelsbühl e Nördlingen, ou reservas em hotéis disputados.',
     },
   ];
 
@@ -31,7 +31,7 @@ const ItineraryCardsSection: React.FC = () => {
             viewport={{ once: true }}
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-foreground mb-4"
           >
-            O fim do "pacote turístico"
+            Sua Rota Romântica, sob medida
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -41,7 +41,7 @@ const ItineraryCardsSection: React.FC = () => {
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
           >
             A palavra "pacote" implica algo fechado, rígido. 
-            Nós criamos <strong className="text-foreground">Itinerários Vivos</strong>.
+            Nós criamos <strong className="text-foreground">Itinerários Vivos</strong> pela Romantische Straße.
           </motion.p>
         </div>
 

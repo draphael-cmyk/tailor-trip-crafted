@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, MapPin, Clock, Globe, Users, Shield } from 'lucide-react';
-import heroImage from '@/assets/hero-travel.jpg';
+import { MapPin, Clock, Globe, Users, Shield } from 'lucide-react';
+import heroImage from '@/assets/rota-rothenburg-plonlein.jpg';
 
 const HeroSection: React.FC = () => {
   const scrollToForm = () => {
@@ -24,7 +24,7 @@ const HeroSection: React.FC = () => {
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Casal viajando por vila histórica na Alemanha"
+          alt="Plönlein em Rothenburg ob der Tauber, a joia da Rota Romântica"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/60 to-foreground/40" />
@@ -39,8 +39,8 @@ const HeroSection: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream-100 leading-tight mb-6"
           >
-            Você não é um turista padrão.{' '}
-            <span className="text-gold-400">Por que sua viagem deveria ser?</span>
+            A Rota Romântica como você nunca viu.{' '}
+            <span className="text-gold-400">Personalizada para você.</span>
           </motion.h1>
 
           <motion.p
@@ -49,12 +49,11 @@ const HeroSection: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-lg md:text-xl text-cream-200/90 mb-8 leading-relaxed"
           >
-            Muitas pessoas acreditam que uma viagem personalizada é um serviço de luxo 
-            inalcançável. Na Viagem Alemanha, acreditamos no oposto:{' '}
+            400 km de cidadezinhas medievais, castelos de contos de fadas e paisagens alpinas — 
+            de Würzburg a Füssen.{' '}
             <strong className="text-cream-100">
-              personalizar é a forma mais inteligente de investir seus recursos
-            </strong>{' '}
-            — com curadoria local, logística precisa e atendimento em português.
+              Descubra a Romantische Straße com curadoria local, logística perfeita e atendimento em português.
+            </strong>
           </motion.p>
 
           {/* Bullet Points */}
@@ -65,10 +64,10 @@ const HeroSection: React.FC = () => {
             className="space-y-3 mb-10"
           >
             {[
-              { icon: MapPin, text: 'Roteiro privativo desenhado a partir de você (ritmo, interesses e época do ano)' },
-              { icon: Clock, text: '"Engenharia do investimento": seu budget vira decisões objetivas (sem "gorduras" de pacote)' },
-              { icon: Globe, text: 'Logística invisível: conexões perfeitas entre hotéis, trens, experiências e reservas' },
-              { icon: Users, text: 'Suporte em português antes e durante a viagem (conforme o serviço contratado)' },
+              { icon: MapPin, text: 'Roteiro privativo pela Rota Romântica — no seu ritmo, com seus interesses' },
+              { icon: Clock, text: 'Hospedagem em hotéis de charme selecionados em cada parada' },
+              { icon: Globe, text: 'Logística invisível: transporte, reservas e conexões perfeitas entre cidades' },
+              { icon: Users, text: 'Guias especializados em português que conhecem cada segredo da rota' },
             ].map((item, index) => (
               <li key={index} className="flex items-start gap-3">
                 <div className="flex-shrink-0 w-6 h-6 bg-gold-500/20 rounded-full flex items-center justify-center mt-0.5">
@@ -90,7 +89,7 @@ const HeroSection: React.FC = () => {
               onClick={scrollToForm}
               className="px-8 py-4 bg-gold-500 text-foreground font-semibold rounded-lg hover:bg-gold-400 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
-              Quero minha proposta sob medida
+              Quero minha Rota Romântica sob medida
             </button>
             <button
               onClick={scrollToQuiz}

@@ -19,7 +19,6 @@ const FinalCTASection: React.FC = () => {
 
   return (
     <section className="py-16 md:py-24 bg-primary relative overflow-hidden">
-      {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
 
@@ -31,8 +30,8 @@ const FinalCTASection: React.FC = () => {
             viewport={{ once: true }}
             className="font-serif text-3xl md:text-4xl lg:text-5xl text-primary-foreground mb-6"
           >
-            Chega de se adaptar à viagem.{' '}
-            <span className="block mt-2 text-gold-400">Deixe a viagem se adaptar a você.</span>
+            A Rota Romântica espera por você.{' '}
+            <span className="block mt-2 text-gold-400">Do seu jeito, no seu ritmo.</span>
           </motion.h2>
 
           <motion.p
@@ -43,7 +42,7 @@ const FinalCTASection: React.FC = () => {
             className="text-lg md:text-xl text-primary-foreground/80 mb-10"
           >
             Conte seu perfil, seu período e seu jeito de viajar. Nós devolvemos uma proposta 
-            sob medida — com decisões inteligentes, logística invisível e suporte em português.
+            sob medida para a sua Rota Romântica — com curadoria local, logística perfeita e suporte em português.
           </motion.p>
 
           <motion.div
@@ -57,7 +56,7 @@ const FinalCTASection: React.FC = () => {
               onClick={scrollToForm}
               className="group px-8 py-4 bg-gold-500 text-foreground font-semibold rounded-lg hover:bg-gold-400 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
             >
-              Quero minha proposta sob medida
+              Quero minha Rota Romântica sob medida
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             <button
