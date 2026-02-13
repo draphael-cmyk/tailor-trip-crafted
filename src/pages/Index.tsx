@@ -11,6 +11,7 @@ import AtelierProcessSection from '@/components/sections/AtelierProcessSection';
 import DeliverablesSection from '@/components/sections/DeliverablesSection';
 import DiagnosticQuizSection from '@/components/sections/DiagnosticQuizSection';
 import ExperiencesSection from '@/components/sections/ExperiencesSection';
+import InteractiveMapSection from '@/components/sections/InteractiveMapSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
 import AboutSection from '@/components/sections/AboutSection';
@@ -31,6 +32,7 @@ const Index = () => {
         <DeliverablesSection />
         <DiagnosticQuizSection />
         <ExperiencesSection />
+        <InteractiveMapSection />
         <TestimonialsSection />
         <FAQSection />
         <AboutSection />
