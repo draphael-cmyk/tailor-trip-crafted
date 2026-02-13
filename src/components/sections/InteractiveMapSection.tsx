@@ -48,11 +48,24 @@ const InteractiveMapSection: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState<CityInfo | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
 
-  const routePath = cities.map((c, i) => {
-    const svgX = 60 + c.x * 4.2;
-    const svgY = 30 + c.y * 5.8;
-    return `${i === 0 ? 'M' : 'L'} ${svgX} ${svgY}`;
-  }).join(' ');
+  const routePath = (() => {
+    const pts = cities.map(c => ({ x: 60 + c.x * 4.2, y: 30 + c.y * 5.8 }));
+    if (pts.length < 2) return '';
+    const tension = 0.4;
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(i - 1, 0)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(i + 2, pts.length - 1)];
+      const cp1x = p1.x + (p2.x - p0.x) * tension / 3;
+      const cp1y = p1.y + (p2.y - p0.y) * tension / 3;
+      const cp2x = p2.x - (p3.x - p1.x) * tension / 3;
+      const cp2y = p2.y - (p3.y - p1.y) * tension / 3;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  })();
 
   return (
     <section className="py-16 md:py-24 bg-cream-gradient">
