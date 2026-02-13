@@ -1,68 +1,72 @@
 
-## Smooth Route Path Implementation
 
-### Problem
-The current route path uses straight line segments (`L x y`) connecting consecutive cities, which creates noticeable hard angles and doesn't feel organic.
+## Elevation Map Style + Contextual City Popups
 
-### Solution
-Replace the linear path generation with **cubic Bézier curves** that smoothly flow through all 20 cities. This will create an organic, natural-looking route that feels like water flowing from north to south.
+Two major upgrades to the interactive map in `InteractiveMapSection.tsx`:
 
-### Technical Approach
+---
 
-#### 1. Catmull-Rom to Cubic Bézier Conversion
-Instead of `L` (Line) commands, use `C` (Cubic Bézier) commands. For smooth curves that pass through all points:
-- For each city point, calculate control points based on neighboring cities
-- Use a standard algorithm: control point 1 for segment i is derived from cities i-1, i, and i+1
-- Control point 2 for segment i is derived from cities i, i+1, and i+2
-- This creates smooth curves that naturally pass through all waypoints
+### 1. Popup appears next to the clicked city
 
-#### 2. Implementation Changes in `InteractiveMapSection.tsx` (lines 51-55)
+Instead of the info card always sitting at the bottom-right corner, it will be **dynamically positioned beside the city marker** that was clicked.
 
-**Current logic:**
-```javascript
-const routePath = cities.map((c, i) => {
-  const svgX = 60 + c.x * 4.2;
-  const svgY = 30 + c.y * 5.8;
-  return `${i === 0 ? 'M' : 'L'} ${svgX} ${svgY}`;
-}).join(' ');
-```
+- Add a `useRef` on the map container to calculate relative positions
+- Convert each city's SVG coordinates (x, y) into percentage-based CSS `top` and `left` values
+- **Smart side-flipping**: cities on the left half of the map show the popup to their right, and vice versa
+- **Vertical clamping**: cities near the top or bottom shift the popup to avoid overflowing the container
+- **Mobile fallback**: on small screens, the popup will remain centered at the bottom (not enough horizontal space for side positioning)
 
-**New logic:**
-- Convert cities array to SVG coordinates first
-- Apply Catmull-Rom spline algorithm to generate smooth control points
-- Build path using `M` (move) for first point, then `C` (cubic Bézier) commands for each segment
-- Use a tension parameter (0.5 is standard) to control the "smoothness" of curves
+---
 
-#### 3. Code Structure
-```javascript
-// 1. Create points array with SVG coordinates
-const points = cities.map(c => ({
-  x: 60 + c.x * 4.2,
-  y: 30 + c.y * 5.8
-}));
+### 2. Topographic elevation map style
 
-// 2. Calculate control points using Catmull-Rom algorithm
-// For each segment, compute 2 control points from 4 neighboring vertices
-// Apply tension factor for curve smoothness
+Replace the flat cream background with **layered SVG terrain** inspired by the reference images -- organic contour lines, subtle terrain fills, and a dramatic alpine finish at the bottom. All done with SVG paths and gradients (no external images).
 
-// 3. Build path string using M + C commands
-// M {startX} {startY} C {cp1x} {cp1y} {cp2x} {cp2y} {endX} {endY} ...
-```
+**Terrain elements (from background to foreground):**
 
-#### 4. Benefits
-- Smooth, organic flow that feels natural (like a river flowing south)
-- No hard angles at city intersections
-- Maintains all 20 city positions exactly as defined
-- Works with existing gradient, shadow, and highlight layers
-- No changes needed to city markers, labels, or popup logic
+- **Elevation background gradient**: Cream/light sage (north, flat Franconia) transitioning to deeper greens and tan-brown (south, approaching Alps)
+- **Contour lines**: 8-10 organic closed Bezier curves that increase in density toward the south, using muted greens `hsl(95 20% 88%)` and tans `hsl(35 25% 78%)`
+- **River paths**: Thin flowing curves in muted blue `hsl(200 30% 75%)` for the Main, Tauber, Danube, and Lech rivers
+- **Tree clusters**: Small triangular tree shapes scattered in forested areas (dark green fills)
+- **Vineyard hints**: Tiny parallel lines near Wurzburg for the wine region
 
-#### 5. Fine-tuning Options
-- **Tension parameter**: Adjust how "tight" or "loose" the curves feel
-- Can be tweaked if curves feel too sharp or too loose after implementation
+**Alpine mountains at the bottom (replacing the single zigzag):**
 
-### Files to Modify
-- `src/components/sections/InteractiveMapSection.tsx` (lines 51-55 and the route path rendering)
+- 3-4 layered overlapping mountain ridge paths with increasing height
+- Each ridge uses a different shade (light green, sage, tan, brown)
+- White gradient snow caps on the tallest peaks
+- Creates a simple isometric/paper-craft feel matching the reference images
 
-### Visual Impact
-- Route will flow smoothly from Würzburg (north) through the Tauber valley, around Rothenburg, down through Dinkelsbühl and Nördlingen, along the Danube, and finally sweep toward the Alps at Füssen
-- The gradient on the path will remain, creating a beautiful color transition from gold to green
+**Color palette (within site theme):**
+- Contour lines: `hsl(40 20% 85%)` to `hsl(35 25% 75%)`
+- Lowlands: `hsl(95 20% 90%)` light sage
+- Hills: `hsl(90 25% 80%)` medium green  
+- Mountains: `hsl(35 30% 65%)` tan/brown
+- Snow: white at low opacity
+- Rivers: `hsl(200 30% 75%)` muted blue
+
+---
+
+### 3. What stays the same
+
+- All 20 city positions and data
+- The smooth Bezier route path (just implemented)
+- Route gradient, shadow, and highlight layers
+- City markers with pulse animations
+- Legend at the bottom
+- Highway label hints
+
+---
+
+### Technical details
+
+**Single file modified:** `src/components/sections/InteractiveMapSection.tsx`
+
+Changes:
+1. Add `useRef` import and ref on the map container div
+2. Compute popup position from selected city's coordinates as percentages, with side-flip logic
+3. Replace flat `rect` background with layered SVG terrain group (new gradients in `defs`, contour paths, river paths, tree polygons)
+4. Replace the single Alps zigzag line with a multi-layered mountain range SVG group with snow-cap gradients
+5. Remove the flat grid lines (replaced by organic contour lines)
+6. Update popup's className from fixed `bottom-4 right-4` to dynamic `style={{ top, left }}` positioning
+
