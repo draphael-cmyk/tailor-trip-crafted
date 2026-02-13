@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, Castle, Church, Mountain, Wine, Star } from 'lucide-react';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface CityInfo {
   id: string;
@@ -47,6 +48,8 @@ const iconMap = {
 const InteractiveMapSection: React.FC = () => {
   const [selectedCity, setSelectedCity] = useState<CityInfo | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
 
   const routePath = (() => {
     const pts = cities.map(c => ({ x: 60 + c.x * 4.2, y: 30 + c.y * 5.8 }));
@@ -66,6 +69,19 @@ const InteractiveMapSection: React.FC = () => {
     }
     return d;
   })();
+
+  // Compute popup position as percentages
+  const getPopupStyle = (city: CityInfo): React.CSSProperties => {
+    if (isMobile) return {};
+    const svgX = 60 + city.x * 4.2;
+    const svgY = 30 + city.y * 5.8;
+    const pctX = (svgX / 380) * 100;
+    const pctY = (svgY / 620) * 100;
+    const onRight = pctX < 55;
+    const top = Math.max(2, Math.min(pctY - 8, 65));
+    const left = onRight ? pctX + 6 : pctX - 42;
+    return { top: `${top}%`, left: `${Math.max(2, Math.min(left, 62))}%`, right: 'auto', bottom: 'auto' };
+  };
 
   return (
     <section className="py-16 md:py-24 bg-cream-gradient">
@@ -109,22 +125,47 @@ const InteractiveMapSection: React.FC = () => {
             </div>
 
             {/* SVG Map */}
-            <div className="relative w-full" style={{ aspectRatio: '3/5' }}>
+            <div ref={mapContainerRef} className="relative w-full" style={{ aspectRatio: '3/5' }}>
               <svg
                 viewBox="0 0 380 620"
                 className="w-full h-full"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                {/* Background shape - Germany silhouette hint */}
                 <defs>
-                  <linearGradient id="mapBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                  {/* Elevation background gradient */}
+                  <linearGradient id="elevationBg" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor="hsl(40 33% 96%)" />
-                    <stop offset="100%" stopColor="hsl(40 25% 92%)" />
+                    <stop offset="35%" stopColor="hsl(95 20% 92%)" />
+                    <stop offset="65%" stopColor="hsl(90 22% 87%)" />
+                    <stop offset="85%" stopColor="hsl(80 18% 82%)" />
+                    <stop offset="100%" stopColor="hsl(35 25% 75%)" />
                   </linearGradient>
                   <linearGradient id="routeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stopColor="hsl(45 100% 45%)" />
                     <stop offset="50%" stopColor="hsl(35 60% 50%)" />
                     <stop offset="100%" stopColor="hsl(160 35% 25%)" />
+                  </linearGradient>
+                  {/* Snow gradient */}
+                  <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="white" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="white" stopOpacity="0" />
+                  </linearGradient>
+                  {/* Mountain gradients */}
+                  <linearGradient id="mtn1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(90 20% 78%)" />
+                    <stop offset="100%" stopColor="hsl(90 18% 82%)" />
+                  </linearGradient>
+                  <linearGradient id="mtn2" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(80 18% 70%)" />
+                    <stop offset="100%" stopColor="hsl(85 15% 76%)" />
+                  </linearGradient>
+                  <linearGradient id="mtn3" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(35 30% 60%)" />
+                    <stop offset="100%" stopColor="hsl(40 25% 68%)" />
+                  </linearGradient>
+                  <linearGradient id="mtn4" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="hsl(30 28% 50%)" />
+                    <stop offset="100%" stopColor="hsl(35 25% 58%)" />
                   </linearGradient>
                   <filter id="glow">
                     <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -138,13 +179,95 @@ const InteractiveMapSection: React.FC = () => {
                   </filter>
                 </defs>
 
-                {/* Map background area */}
-                <rect x="20" y="10" width="340" height="600" rx="16" fill="url(#mapBg)" stroke="hsl(40 20% 88%)" strokeWidth="1" />
+                {/* Map background with elevation gradient */}
+                <rect x="20" y="10" width="340" height="600" rx="16" fill="url(#elevationBg)" stroke="hsl(40 20% 88%)" strokeWidth="1" />
 
-                {/* Subtle grid lines */}
-                {[100, 200, 300, 400, 500].map(y => (
-                  <line key={y} x1="30" y1={y} x2="350" y2={y} stroke="hsl(40 15% 90%)" strokeWidth="0.5" strokeDasharray="4 4" />
-                ))}
+                {/* Contour lines — organic elevation curves, denser toward south */}
+                <g opacity="0.35">
+                  {/* Northern lowlands — sparse */}
+                  <path d="M 40 120 Q 120 105, 190 115 Q 260 125, 340 110" fill="none" stroke="hsl(95 20% 82%)" strokeWidth="0.8" />
+                  <path d="M 35 180 Q 100 165, 180 175 Q 270 190, 345 170" fill="none" stroke="hsl(95 18% 80%)" strokeWidth="0.8" />
+                  {/* Mid region — moderate */}
+                  <path d="M 30 260 Q 130 240, 200 255 Q 280 270, 350 250" fill="none" stroke="hsl(90 20% 78%)" strokeWidth="0.9" />
+                  <path d="M 35 300 Q 110 285, 190 295 Q 270 310, 345 290" fill="none" stroke="hsl(85 18% 76%)" strokeWidth="0.9" />
+                  <path d="M 30 340 Q 140 325, 210 335 Q 280 345, 350 330" fill="none" stroke="hsl(80 18% 74%)" strokeWidth="1.0" />
+                  {/* Southern hills — denser */}
+                  <path d="M 35 390 Q 100 375, 190 385 Q 260 395, 340 378" fill="none" stroke="hsl(70 18% 72%)" strokeWidth="1.0" />
+                  <path d="M 30 420 Q 130 405, 200 415 Q 280 428, 350 410" fill="none" stroke="hsl(60 18% 70%)" strokeWidth="1.0" />
+                  <path d="M 35 450 Q 110 438, 190 445 Q 270 455, 345 440" fill="none" stroke="hsl(50 20% 68%)" strokeWidth="1.1" />
+                  <path d="M 30 480 Q 140 465, 210 475 Q 280 488, 350 470" fill="none" stroke="hsl(45 22% 66%)" strokeWidth="1.1" />
+                  <path d="M 35 510 Q 100 498, 190 505 Q 260 515, 340 500" fill="none" stroke="hsl(40 22% 65%)" strokeWidth="1.2" />
+                </g>
+
+                {/* Rivers */}
+                <g opacity="0.45">
+                  {/* Main river (north) */}
+                  <path d="M 25 40 Q 80 35, 130 50 Q 160 60, 200 48" fill="none" stroke="hsl(200 30% 75%)" strokeWidth="1.5" strokeLinecap="round" />
+                  {/* Tauber river */}
+                  <path d="M 200 48 Q 220 70, 210 100 Q 200 130, 230 165" fill="none" stroke="hsl(200 30% 75%)" strokeWidth="1.2" strokeLinecap="round" />
+                  {/* Danube (east-west through center-south) */}
+                  <path d="M 25 340 Q 100 330, 180 338 Q 260 348, 355 335" fill="none" stroke="hsl(200 30% 72%)" strokeWidth="1.8" strokeLinecap="round" />
+                  {/* Lech river (south, flowing north) */}
+                  <path d="M 195 600 Q 210 540, 220 480 Q 225 430, 240 390" fill="none" stroke="hsl(200 30% 75%)" strokeWidth="1.3" strokeLinecap="round" />
+                </g>
+
+                {/* Vineyard hints near Würzburg */}
+                <g opacity="0.3" stroke="hsl(90 30% 60%)" strokeWidth="0.6">
+                  <line x1="100" y1="38" x2="108" y2="38" />
+                  <line x1="100" y1="41" x2="108" y2="41" />
+                  <line x1="100" y1="44" x2="108" y2="44" />
+                  <line x1="112" y1="36" x2="120" y2="36" />
+                  <line x1="112" y1="39" x2="120" y2="39" />
+                  <line x1="112" y1="42" x2="120" y2="42" />
+                </g>
+
+                {/* Tree clusters — small triangles in forested areas */}
+                <g opacity="0.25" fill="hsl(140 30% 45%)">
+                  {/* Northern forests */}
+                  <polygon points="70,85 73,78 76,85" />
+                  <polygon points="80,90 83,83 86,90" />
+                  <polygon points="310,100 313,93 316,100" />
+                  <polygon points="320,95 323,88 326,95" />
+                  {/* Central forests */}
+                  <polygon points="90,250 93,243 96,250" />
+                  <polygon points="100,255 103,248 106,255" />
+                  <polygon points="300,270 303,263 306,270" />
+                  <polygon points="310,265 313,258 316,265" />
+                  {/* Southern forests — denser */}
+                  <polygon points="80,430 83,423 86,430" />
+                  <polygon points="90,435 93,428 96,435" />
+                  <polygon points="70,440 73,433 76,440" />
+                  <polygon points="300,440 303,433 306,440" />
+                  <polygon points="310,445 313,438 316,445" />
+                  <polygon points="290,448 293,441 296,448" />
+                  {/* Pre-Alps forests */}
+                  <polygon points="80,500 83,493 86,500" />
+                  <polygon points="70,505 73,498 76,505" />
+                  <polygon points="310,500 313,493 316,500" />
+                  <polygon points="300,508 303,501 306,508" />
+                  <polygon points="90,510 93,503 96,510" />
+                </g>
+
+                {/* Alpine mountain range at bottom — layered ridges */}
+                {/* Ridge 1 — far background, light green */}
+                <path d="M 20 580 L 50 555 L 75 565 L 100 548 L 130 560 L 160 542 L 190 558 L 220 540 L 250 555 L 280 538 L 310 552 L 340 545 L 360 558 L 360 610 L 20 610 Z" fill="url(#mtn1)" opacity="0.6" />
+                {/* Ridge 2 — mid background, sage */}
+                <path d="M 20 588 L 45 562 L 70 575 L 95 555 L 125 568 L 155 548 L 180 565 L 210 545 L 240 560 L 265 542 L 295 558 L 325 548 L 350 562 L 360 570 L 360 610 L 20 610 Z" fill="url(#mtn2)" opacity="0.7" />
+                {/* Ridge 3 — mid foreground, tan */}
+                <path d="M 20 595 L 55 572 L 80 582 L 110 565 L 140 578 L 170 558 L 200 575 L 230 555 L 260 570 L 290 560 L 320 572 L 345 565 L 360 578 L 360 610 L 20 610 Z" fill="url(#mtn3)" opacity="0.8" />
+                {/* Ridge 4 — foreground, dark brown */}
+                <path d="M 20 600 L 40 585 L 65 592 L 90 578 L 120 590 L 150 575 L 175 588 L 205 572 L 235 585 L 260 578 L 285 588 L 315 580 L 340 590 L 360 582 L 360 610 L 20 610 Z" fill="url(#mtn4)" opacity="0.85" />
+
+                {/* Snow caps on tallest peaks */}
+                <g opacity="0.7">
+                  <path d="M 160 542 L 155 548 L 165 548 Z" fill="white" />
+                  <path d="M 220 540 L 215 547 L 225 547 Z" fill="white" />
+                  <path d="M 280 538 L 275 545 L 285 545 Z" fill="white" />
+                  <path d="M 210 545 L 205 552 L 215 552 Z" fill="white" opacity="0.5" />
+                  <path d="M 265 542 L 260 549 L 270 549 Z" fill="white" opacity="0.5" />
+                </g>
+
+                <text x="190" y="608" fontSize="7" fill="hsl(0 0% 55%)" fontFamily="Inter, sans-serif" textAnchor="middle" fontStyle="italic">Alpes Bávaros</text>
 
                 {/* Highway hints */}
                 <text x="340" y="52" fontSize="7" fill="hsl(0 0% 70%)" fontFamily="Inter, sans-serif">A 3 Nürnberg</text>
@@ -203,7 +326,6 @@ const InteractiveMapSection: React.FC = () => {
                       onMouseEnter={() => setHoveredCity(city.id)}
                       onMouseLeave={() => setHoveredCity(null)}
                     >
-                      {/* Pulse animation for main cities */}
                       {isMain && (
                         <circle cx={svgX} cy={svgY} r={r + 4} fill="hsl(45 100% 45%)" opacity="0.15">
                           <animate attributeName="r" values={`${r + 2};${r + 8};${r + 2}`} dur="3s" repeatCount="indefinite" />
@@ -211,7 +333,6 @@ const InteractiveMapSection: React.FC = () => {
                         </circle>
                       )}
 
-                      {/* Marker circle */}
                       <circle
                         cx={svgX}
                         cy={svgY}
@@ -223,10 +344,8 @@ const InteractiveMapSection: React.FC = () => {
                         style={{ transition: 'all 0.2s ease' }}
                       />
 
-                      {/* Inner dot */}
                       <circle cx={svgX} cy={svgY} r={isMain ? 3 : 2} fill="white" opacity="0.9" pointerEvents="none" />
 
-                      {/* City label */}
                       <text
                         x={svgX + (city.x > 50 ? -(city.name.length * 3.5) - 12 : 12)}
                         y={svgY + 4}
@@ -246,20 +365,20 @@ const InteractiveMapSection: React.FC = () => {
                 {/* Start/End labels */}
                 <text x="60" y="24" fontSize="8" fontWeight="600" fill="hsl(160 35% 25%)" fontFamily="Inter, sans-serif" textAnchor="start">INÍCIO</text>
                 <text x={60 + cities[cities.length - 1].x * 4.2} y={30 + cities[cities.length - 1].y * 5.8 + 18} fontSize="8" fontWeight="600" fill="hsl(160 35% 25%)" fontFamily="Inter, sans-serif" textAnchor="middle">FIM</text>
-
-                {/* Alps hint at bottom */}
-                <path d="M 30 595 L 60 570 L 90 585 L 120 560 L 150 580 L 180 555 L 210 575 L 240 550 L 270 570 L 300 555 L 330 575 L 355 560" fill="none" stroke="hsl(160 25% 75%)" strokeWidth="1.5" opacity="0.5" />
-                <text x="190" y="612" fontSize="8" fill="hsl(0 0% 65%)" fontFamily="Inter, sans-serif" textAnchor="middle" fontStyle="italic">Alpes Bávaros</text>
               </svg>
 
-              {/* Info popup overlay */}
+              {/* Info popup overlay — positioned next to city */}
               <AnimatePresence>
                 {selectedCity && (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.9, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                    className="absolute bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-4 md:w-80 bg-card rounded-xl shadow-elevated border border-border p-5 z-10"
+                    key={selectedCity.id}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    className={`absolute z-10 bg-card rounded-xl shadow-elevated border border-border p-5 ${
+                      isMobile ? 'bottom-4 left-4 right-4' : 'w-72'
+                    }`}
+                    style={!isMobile ? getPopupStyle(selectedCity) : undefined}
                   >
                     <button
                       onClick={(e) => { e.stopPropagation(); setSelectedCity(null); }}
