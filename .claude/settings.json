@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/ollama-delegate.mjs:*)",
+      "Bash(npm run ollama:*)"
+    ]
+  }
+}
